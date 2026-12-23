@@ -1,4 +1,4 @@
-package com.seraphim.core.permissions
+package com.seraphim.android.core.permissions
 
 import android.app.Activity
 import android.content.Context
@@ -10,7 +10,7 @@ class SeraphimPermissionRequestContract :
     data class Input(
         val permissions: Array<String>,
         val title: String? = null,
-        val description: String? = null
+        val description: String? = null,
     ) {
         override fun equals(other: Any?): Boolean {
             if (this === other) return true
@@ -38,11 +38,11 @@ class SeraphimPermissionRequestContract :
             putExtra(PermissionsActivity.EXTRA_PERMISSIONS, input.permissions)
             putExtra(
                 PermissionsActivity.EXTRA_PERMISSIONS_TITLE,
-                input.title ?: "Permissions Required"
+                input.title ?: "Permissions Required",
             )
             putExtra(
                 PermissionsActivity.EXTRA_PERMISSIONS_DESCRIPTION,
-                input.description ?: "Please grant the required permissions to continue."
+                input.description ?: "Please grant the required permissions to continue.",
             )
         }
     }
@@ -52,4 +52,3 @@ class SeraphimPermissionRequestContract :
         return resultCode == Activity.RESULT_OK
     }
 }
-

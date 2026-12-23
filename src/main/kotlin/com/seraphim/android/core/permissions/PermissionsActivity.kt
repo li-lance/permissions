@@ -1,4 +1,4 @@
-package com.seraphim.core.permissions
+package com.seraphim.android.core.permissions
 
 import android.content.pm.PackageManager
 import androidx.annotation.LayoutRes
@@ -37,11 +37,13 @@ abstract class PermissionsActivity(@LayoutRes layoutId: Int) : AppCompatActivity
     override fun onRequestPermissionsResult(
         requestCode: Int,
         permissions: Array<out String>,
-        grantResults: IntArray
+        grantResults: IntArray,
     ) {
         super.onRequestPermissionsResult(requestCode, permissions, grantResults)
         if (requestCode == REQUEST_CODE) {
-            if (grantResults.isNotEmpty() && grantResults.all { it == PackageManager.PERMISSION_GRANTED }) {
+            if (grantResults.isNotEmpty() &&
+                grantResults.all { it == PackageManager.PERMISSION_GRANTED }
+            ) {
                 onPermissionsGranted()
             } else {
                 onPermissionsDenied()

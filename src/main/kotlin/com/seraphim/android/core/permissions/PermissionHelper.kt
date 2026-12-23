@@ -1,4 +1,4 @@
-package com.seraphim.core.permissions
+package com.seraphim.android.core.permissions
 
 import android.Manifest
 import android.annotation.SuppressLint
@@ -15,7 +15,7 @@ object PermissionHelper {
             Build.VERSION.SDK_INT >= 29 -> arrayOf(Manifest.permission.READ_EXTERNAL_STORAGE)
             Build.VERSION.SDK_INT >= 23 -> arrayOf(
                 Manifest.permission.READ_EXTERNAL_STORAGE,
-                Manifest.permission.WRITE_EXTERNAL_STORAGE
+                Manifest.permission.WRITE_EXTERNAL_STORAGE,
             )
 
             else -> emptyArray()
@@ -28,7 +28,7 @@ object PermissionHelper {
             Build.VERSION.SDK_INT >= 29 -> arrayOf(Manifest.permission.READ_EXTERNAL_STORAGE)
             Build.VERSION.SDK_INT >= 23 -> arrayOf(
                 Manifest.permission.READ_EXTERNAL_STORAGE,
-                Manifest.permission.WRITE_EXTERNAL_STORAGE
+                Manifest.permission.WRITE_EXTERNAL_STORAGE,
             )
 
             else -> emptyArray()
@@ -41,7 +41,7 @@ object PermissionHelper {
             Build.VERSION.SDK_INT >= 29 -> arrayOf(Manifest.permission.READ_EXTERNAL_STORAGE)
             Build.VERSION.SDK_INT >= 23 -> arrayOf(
                 Manifest.permission.READ_EXTERNAL_STORAGE,
-                Manifest.permission.WRITE_EXTERNAL_STORAGE
+                Manifest.permission.WRITE_EXTERNAL_STORAGE,
             )
 
             else -> emptyArray()
@@ -56,7 +56,7 @@ object PermissionHelper {
         return when {
             Build.VERSION.SDK_INT >= 31 -> arrayOf(
                 Manifest.permission.ACCESS_FINE_LOCATION,
-                Manifest.permission.ACCESS_COARSE_LOCATION
+                Manifest.permission.ACCESS_COARSE_LOCATION,
             )
 
             Build.VERSION.SDK_INT >= 29 -> arrayOf(
@@ -69,10 +69,9 @@ object PermissionHelper {
     }
 
     fun getBackLocationPermissions(): Array<String> {
-        
         return when {
             Build.VERSION.SDK_INT >= 29 -> arrayOf(
-                Manifest.permission.ACCESS_BACKGROUND_LOCATION
+                Manifest.permission.ACCESS_BACKGROUND_LOCATION,
             )
 
             else -> emptyArray()
@@ -88,7 +87,7 @@ object PermissionHelper {
             Build.VERSION.SDK_INT >= Build.VERSION_CODES.M -> {
                 arrayOf(
                     Manifest.permission.READ_EXTERNAL_STORAGE,
-                    Manifest.permission.WRITE_EXTERNAL_STORAGE
+                    Manifest.permission.WRITE_EXTERNAL_STORAGE,
                 )
             }
 
@@ -104,10 +103,12 @@ object PermissionHelper {
 
             Build.VERSION.SDK_INT >= Build.VERSION_CODES.M -> {
                 val read = ContextCompat.checkSelfPermission(
-                    activity, Manifest.permission.READ_EXTERNAL_STORAGE
+                    activity,
+                    Manifest.permission.READ_EXTERNAL_STORAGE,
                 ) == PackageManager.PERMISSION_GRANTED
                 val write = ContextCompat.checkSelfPermission(
-                    activity, Manifest.permission.WRITE_EXTERNAL_STORAGE
+                    activity,
+                    Manifest.permission.WRITE_EXTERNAL_STORAGE,
                 ) == PackageManager.PERMISSION_GRANTED
                 read && write
             }
