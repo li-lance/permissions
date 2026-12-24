@@ -27,6 +27,7 @@ class SeraphimPermissionsActivity :
     }
 
     override fun onPermissionsGranted() {
+        setResult(RESULT_OK)
     }
 
     override fun onPermissionsDenied() {
